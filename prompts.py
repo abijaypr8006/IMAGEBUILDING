@@ -7,13 +7,13 @@ from scene import TOPICS, PHOTO_TOPICS, suggest
 
 VIDEO = {
     'Shot': 'Write a self-contained cinematic prompt. Specify subject, setting, framing, color, style and light direction.',
-    'Action and timing': 'Time the action in seconds from 0 to the requested duration, with a clear starting pose, transition and end state.',
-    'Camera placement': 'Specify lens in mm, height, angle, starting distance, orientation relative to subject, and focus plane.',
-    'Camera movement': 'Give a feasible path, direction, speed, easing, tracking point, parallax and ending frame. For a locked camera keep the viewpoint fixed.',
-    'Physics and continuity': 'Describe concrete forces and reactions relevant to this shot, with inertia, gravity, friction, material response, contact, secondary motion and changing shadows as applicable. Maintain identity and spatial continuity.'
+    'Action and timing': 'Write 3 timed beats spanning 0s to the full duration. Start in motion if the action is already underway. Show cause and effect for every moving subject through the final frame.',
+    'Camera placement': 'Choose a lens in mm and a practical starting position for the subject scale. Give height relative to the action, angle, distance, orientation and focus plane.',
+    'Camera movement': 'Describe direction, pace in words, easing, tracking point, parallax and final composition. Do not invent numeric travel speeds, distances or angles here. For locked shots keep viewpoint fixed throughout.',
+    'Physics and continuity': 'Explain HOW relevant forces change what we see. Account for momentum, gravity, resistance, contact, material response, secondary motion and shadows as applicable. Maintain scale, identity and stable light sources.'
 }
 IMAGE = {
-    'Positive prompt': 'Write a self-contained image prompt with subject, pose, scene, precise composition, lens, viewpoint, light direction, color palette, texture, depth and style.',
+    'Positive prompt': 'Begin with each main subject, its color and its explicit position in frame (left, center, right, foreground or background). Include relative size, spacing, pose, scene, viewpoint, light direction, texture, depth and style. Only use camera settings for photographic scenes.',
     'Negative prompt': 'Give a comma-separated list of specific unwanted features, artifacts, framing issues and distortions relevant to the subject. Never exclude requested features.'
 }
 SYSTEM = """You are BOOBS, a visual prompt writer. Return only the requested JSON object with concise English prompt text, no Markdown or commentary.
@@ -61,9 +61,13 @@ def prepare(data):
         instruction['previous result'] = json.dumps(previous,ensure_ascii=False)[:3200]
     if video:
         instruction['optional physical cues, only if visible or requested']=[TOPICS[t][1] for t in suggest(text)]
+        if re.search(r'\b(?:bump|hit|colli[ds]|crash|impact|bounc|strik|clash|smash)\w*',text,re.I):
+            instruction['contact'] = ('Describe BOTH bodies before and after impact. Transfer momentum at contact. '
+                                      'Show energy loss, recoil or deflection as appropriate. A resting object has no motion blur.')
     else:
         instruction['possible quality checks, use only if relevant']=[PHOTO_TOPICS[t][1] for t in suggest(text,photo=True)]
-    instruction['new brief'] = text.strip() or 'Create a faithful prompt based on the supplied reference.'
+    instruction['new brief'] = text.strip() or ('Create a faithful prompt based on the supplied reference. '
+                                                'Explicitly locate each element from left to right in the opening sentence.')
     content.append({'type':'text','text':json.dumps(instruction,ensure_ascii=False)})
     schema = {'type':'object','properties':{k:{'type':'string'} for k in fields},
               'required':list(fields),'additionalProperties':False}
