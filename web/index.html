@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BOOBS · Prompt studio</title>
+<link rel="stylesheet" href="font.css">
+<link rel="stylesheet" href="style.css">
+<script src="studio.js" defer></script>
+</head>
+<body>
+<div id="shade"></div>
+<aside>
+  <div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><g stroke="#86baff" stroke-width="3.3" fill="none" stroke-linecap="round"><path d="M4 15 12 4h8M10 26 4 16l5-7M22 27H11l-4-7M28 16l-6 11M22 6l6 10-5 7M10 14l5-7h7M9 16l5 7h6l4-7-4-6"/></g></svg>BOOBS<button class="plain" id="collapse" aria-label="Toggle sidebar" data-i="panel"></button></div>
+  <button class="new" id="new" data-i="write">New chat</button>
+  <label class="search" data-i="search"><input id="query" type="search" placeholder="Search chats" aria-label="Search chats"><kbd>Ctrl K</kbd></label>
+  <h2>Recent chats</h2>
+  <nav id="history"></nav>
+  <div class="foot"><button id="settings" data-i="gear">Settings</button><button id="keys" data-i="keys">Shortcut<kbd id="hotkey">Checking</kbd></button></div>
+</aside>
+<main>
+  <header><button class="plain" id="open" aria-label="Open sidebar" data-i="panel"></button><strong id="title">Prompt studio</strong><button id="model" aria-label="Local model settings"><span class="dot"></span><span id="engine">Qwen3-VL 4B</span><span data-i="down"></span></button></header>
+  <div id="flow"><section id="chat" aria-live="polite"></section></div>
+  <section class="studio">
+    <div class="intro">
+      <canvas width="1400" height="310" id="wave" aria-hidden="true"></canvas>
+      <h1 class="ts-title">What do you want to create?</h1>
+    </div>
+    <div id="modes" role="group" aria-label="Prompt type"><button data-i="video" id="video" aria-pressed="true">Video prompt</button><button data-i="image" id="image" aria-pressed="false">Image prompt</button></div>
+    <form id="box">
+      <div id="preview" hidden><img alt="Current reference"><button type="button" id="remove" data-i="close" aria-label="Remove reference"></button></div>
+      <textarea rows="2" id="prompt" aria-label="Describe your idea" placeholder="Describe your scene or add a reference image…"></textarea>
+      <div class="controls">
+        <input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/bmp,image/gif" hidden>
+        <button type="button" id="attach" data-i="plus" aria-label="Attach reference image" title="Attach image (Ctrl+U)"></button>
+        <label data-i="ratio"><select id="ratio" aria-label="Aspect ratio"><option>16:9</option><option>9:16</option><option>1:1</option><option>4:5</option><option>3:2</option><option>21:9</option></select></label>
+        <label data-i="clock" id="time"><select id="seconds" aria-label="Clip duration"><option value="4">4 sec</option><option value="6" selected>6 sec</option><option value="8">8 sec</option><option value="10">10 sec</option><option value="15">15 sec</option><option value="30">30 sec</option></select></label>
+        <button type="button" id="tune" data-i="sliders" aria-label="Prompt options" title="Prompt options"></button>
+        <button type="submit" id="send" data-i="arrow" aria-label="Generate prompt" title="Generate prompt (Enter)"></button>
+      </div>
+    </form>
+    <div role="status" id="notice"></div>
+    <div id="ideas"><span>Try</span><button data-i="waves">Ocean swell</button><button data-i="car">Night drive</button><button data-i="cup">Coffee pour</button></div>
+  </section>
+  <div id="drop">Drop a reference image</div>
+</main>
+<dialog id="dialog">
+  <div class="top"><h3 id="dtitle"></h3><button id="close" class="plain" data-i="close" aria-label="Close"></button></div>
+  <section id="prefs">
+    <strong><span class="dot"></span> Qwen3-VL 4B · Local</strong>
+    <p id="state"></p>
+    <p>Chat text is saved in this browser. Reference images stay in memory until you leave the chat or remove them.</p>
+    <p id="shortcut"></p>
+    <button id="clear">Clear chat history</button>
+    <button id="quit">Quit local agent</button>
+  </section>
+  <section id="options">
+    <label>Visual style<select id="style"><option>Auto</option><option>Cinematic</option><option>Documentary</option><option>Photorealistic</option><option>Editorial</option><option>Anime</option><option>Watercolor</option><option>3D render</option></select></label>
+    <label id="travel">Camera movement<select id="movement"><option>Auto</option><option>Locked off</option><option>Dolly in</option><option>Dolly out</option><option>Orbit clockwise</option><option>Track left</option><option>Track right</option><option>Crane up</option><option>Handheld</option></select></label>
+    <label>Camera position<select id="position"><option>Auto</option><option>Eye level</option><option>Low angle</option><option>High angle</option><option>Overhead</option><option>Ground level</option><option>Over the shoulder</option></select></label>
+    <button id="done">Done</button>
+  </section>
+</dialog>
+</body></html>
